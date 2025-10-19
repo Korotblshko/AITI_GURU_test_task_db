@@ -1,0 +1,32 @@
+CREATE TABLE categories (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    parent_id INTEGER REFERENCES categories(id) ON DELETE CASCADE
+);
+
+CREATE TABLE goods (
+	id SERIAL PRIMARY KEY,
+	name VARCHAR(200) NOT NULL,
+	quantity INTEGER NOT NULL,
+	price DECIMAL (10,2) NOT NULL,
+	category_id INTEGER REFERENCES categories(id)
+);
+
+CREATE TABLE clients (
+	id SERIAL PRIMARY KEY,
+	name VARCHAR (200) NOT NULL,
+	address VARCHAR(300)
+);
+
+CREATE TABLE orders (
+	id SERIAL PRIMARY KEY,
+	order_date TIMESTAMP DEFAULT now(),
+	client_id INTEGER NOT NULL REFERENCES clients(id) ON DELETE CASCADE
+);
+
+CREATE TABLE order_goods (
+    id SERIAL PRIMARY KEY,
+    order_id INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+    good_id INTEGER NOT NULL REFERENCES goods(id) ON DELETE CASCADE,
+    quantity INTEGER NOT NULL
+);
